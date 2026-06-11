@@ -459,8 +459,8 @@ function createChapterList(vuItem) {
         const linkItem = document.createElement('a');
         const timeAgoItem = document.createElement('span');
         linkItem.href = new URL(entry.querySelector('link[rel="alternate"][type="text/html"]').getAttribute('href'), feedUrl).href;
-        linkItem.innerHTML = modifiedTitle; // <-- เปลี่ยนจาก textContent เป็น innerHTML
-        timeAgoItem.innerHTML = getTimeAgo(entry.querySelector('published').textContent); // <-- เปลี่ยนจาก textContent เป็น innerHTML ที่ตัวแรก
+        linkItem.textContent = modifiedTitle;
+        timeAgoItem.textContent = getTimeAgo(entry.querySelector('published').textContent);
         listItem.appendChild(linkItem);
         listItem.appendChild(timeAgoItem);
         chapterList.appendChild(listItem);
